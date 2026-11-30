@@ -22,9 +22,9 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:3px 8px;
+  padding:0;
   margin:0;
-  background:#fff;
+  background:transparent;
   border-radius:5px;
 }
 .footer.shade-style .footer-credit img{display:block;width:86px;height:auto;max-height:55px;object-fit:contain}
