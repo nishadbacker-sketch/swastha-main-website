@@ -12,10 +12,10 @@
 .footer.shade-style .footer-credit{
   margin-top:12px;
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
+  gap:6px;
 }
 .footer.shade-style .footer-credit span{font-size:11px;color:#dceee6;letter-spacing:.02em}
 .footer.shade-style .footer-credit a{
