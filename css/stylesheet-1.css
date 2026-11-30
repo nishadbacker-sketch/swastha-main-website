@@ -167,4 +167,6 @@ body.lang-ml h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.25; }
  border-radius:26px;
  transform:rotate(-2deg);
 }
+/* The old child emoji used a cream-white circular halo. Hide that decorative circle for the full teacher/mother/child image. */
+.art-card:before{display:none}
 .art-card .float{z-index:4}
