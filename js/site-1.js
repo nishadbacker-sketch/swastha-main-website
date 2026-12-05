@@ -319,6 +319,12 @@ const valueFrom = (formData, ...names) => {
 // The main website collects child details once. Keep the questionnaire on this
 // page in a cross-origin iframe so the browser does not discard window.opener.
 const ASSESSMENT_ORIGIN = 'https://portal.swasthalearning.com';
+// First-party coarse campaign label only; never read or forward click IDs,
+// arbitrary query values, identities, or assessment responses to an ad platform.
+const campaignQuery = new URLSearchParams(window.location.search);
+const isMetaTrial = ['facebook','instagram','meta'].includes(campaignQuery.get('utm_source') || '') &&
+  campaignQuery.get('utm_medium') === 'paid_social' &&
+  campaignQuery.get('utm_campaign') === 'swastha_assessment_trial';
 let assessmentFrame = null;
 let assessmentOverlay = null;
 let assessmentDetails = null;
@@ -377,6 +383,7 @@ bookingForm.addEventListener('submit', function(e) {
     child: valueFrom(d,'child'),
     gender: valueFrom(d,'gender'),
     language: currentLang === 'ml' ? 'ml' : 'en',
+    ...(isMetaTrial ? { campaign_source: 'meta_trial' } : {}),
     dob: valueFrom(d,'dob'),
     grade: valueFrom(d,'class'),
     notes: [valueFrom(d,'support'),valueFrom(d,'message')].filter(Boolean).join(' — ').slice(0,700),
