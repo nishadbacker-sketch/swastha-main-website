@@ -105,7 +105,8 @@ const translations = {
     sup9: "Other – discuss with the team",
     lblMessage: "Anything else we should know? (Optional)",
     phMessage: "Share a short note…",
-    consentText: "I consent to sharing my child’s details and screening answers with Swastha Learning Clinic for this free assessment and follow-up.",
+    campaignMeasurementConsent: "Optional: Allow Swastha to count this completed assessment under the advertising campaign for internal reporting only. No assessment details are shared with advertisers.",
+  consentText: "I consent to sharing my child’s details and screening answers with Swastha Learning Clinic for this free assessment and follow-up.",
     btnSubmit: "Go to Free Assessment",
     privacyNote: "The 25 questions open here. Your child’s details will not be requested again.",
     visitTitle: "We look forward to welcoming you.",
@@ -234,7 +235,8 @@ const translations = {
     sup9: "മറ്റുള്ളവ – ടീമുമായി സംസാരിക്കാം",
     lblMessage: "മറ്റെന്തെങ്കിലും ഞങ്ങൾ അറിയേണ്ടതുണ്ടോ? (നിർബന്ധമില്ല)",
     phMessage: "ചെറിയൊരു കുറിപ്പ് പങ്കുവെക്കാം…",
-    consentText: "സൗജന്യ വിലയിരുത്തലിനും തുടർ മാർഗനിർദ്ദേശത്തിനുമായി കുട്ടിയുടെ വിവരങ്ങളും ഉത്തരങ്ങളും സ്വസ്ഥ ലേണിംഗ് ക്ലിനിക്കുമായി പങ്കുവയ്ക്കാൻ ഞാൻ സമ്മതിക്കുന്നു.",
+    campaignMeasurementConsent: "ഐച്ഛികം: ആന്തരിക റിപ്പോർട്ടിനായി ഈ പൂർത്തിയായ വിലയിരുത്തൽ പരസ്യ പ്രചാരണത്തിന്റെ കണക്കിൽ ഉൾപ്പെടുത്താൻ സ്വസ്ഥയ്ക്ക് അനുമതി നൽകുക. വിലയിരുത്തൽ വിവരങ്ങൾ പരസ്യദാതാക്കളുമായി പങ്കിടില്ല.",
+  consentText: "സൗജന്യ വിലയിരുത്തലിനും തുടർ മാർഗനിർദ്ദേശത്തിനുമായി കുട്ടിയുടെ വിവരങ്ങളും ഉത്തരങ്ങളും സ്വസ്ഥ ലേണിംഗ് ക്ലിനിക്കുമായി പങ്കുവയ്ക്കാൻ ഞാൻ സമ്മതിക്കുന്നു.",
     btnSubmit: "സൗജന്യ വിലയിരുത്തലിലേക്ക് പോകൂ",
     privacyNote: "25 ചോദ്യങ്ങളുള്ള വിലയിരുത്തൽ ഇവിടെ തുറക്കും. കുട്ടിയുടെ വിവരങ്ങൾ വീണ്ടും നൽകേണ്ടതില്ല.",
     visitTitle: "നിങ്ങളെ സ്വാഗതം ചെയ്യാൻ ഞങ്ങൾ കാത്തിരിക്കുന്നു.",
@@ -319,6 +321,15 @@ const valueFrom = (formData, ...names) => {
 // The main website collects child details once. Keep the questionnaire on this
 // page in a cross-origin iframe so the browser does not discard window.opener.
 const ASSESSMENT_ORIGIN = 'https://portal.swasthalearning.com';
+// First-party coarse campaign label only; never read or forward click IDs,
+// arbitrary query values, identities, or assessment responses to an ad platform.
+const campaignQuery = new URLSearchParams(window.location.search);
+const isMetaTrial = ['facebook','instagram','meta'].includes(campaignQuery.get('utm_source') || '') &&
+  campaignQuery.get('utm_medium') === 'paid_social' &&
+  campaignQuery.get('utm_campaign') === 'swastha_assessment_trial';
+const campaignChoice=document.getElementById('campaignMeasurementChoice');
+const campaignConsent=document.getElementById('campaignMeasurementConsent');
+if(isMetaTrial && campaignChoice){campaignChoice.hidden=false;campaignChoice.style.removeProperty('display');}
 let assessmentFrame = null;
 let assessmentOverlay = null;
 let assessmentDetails = null;
@@ -377,6 +388,7 @@ bookingForm.addEventListener('submit', function(e) {
     child: valueFrom(d,'child'),
     gender: valueFrom(d,'gender'),
     language: currentLang === 'ml' ? 'ml' : 'en',
+    ...(isMetaTrial && campaignConsent?.checked === true ? { campaign_source: 'meta_trial' } : {}),
     dob: valueFrom(d,'dob'),
     grade: valueFrom(d,'class'),
     notes: [valueFrom(d,'support'),valueFrom(d,'message')].filter(Boolean).join(' — ').slice(0,700),
