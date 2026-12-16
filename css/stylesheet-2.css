@@ -1,6 +1,6 @@
 .footer.shade-style{padding:24px 0 38px;border-top:0;background:#103c37;color:#dceee6;text-align:left;font-size:13px}
 .footer.shade-style .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:18px;align-items:start}
-.footer.shade-style .footer-brand{text-align:center}.footer.shade-style .footer-logo{display:block;width:min(100%,300px);height:auto;max-height:105px;object-fit:contain;object-position:center;margin:0 auto 10px;border-radius:8px;background:#fff}
+.footer.shade-style .footer-brand{text-align:center}.footer.shade-style .footer-logo{display:block;width:min(100%,300px);height:auto;max-height:105px;object-fit:contain;object-position:center;margin:0 auto 10px;border-radius:0;background:transparent;filter:brightness(0) invert(1)}
 .footer.shade-style h3{margin:2px 0 8px;color:#fff;font:800 13px Manrope,sans-serif}
 .footer.shade-style p{margin:0;color:#b9d5ca;line-height:1.45;font-size:11px}
 .footer.shade-style a{display:block;color:#cde6dc;margin:0 0 6px;font-size:11px}
