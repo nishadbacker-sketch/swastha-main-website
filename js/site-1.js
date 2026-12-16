@@ -124,7 +124,7 @@ const translations = {
     faq4A: "This is an educational screening and guidance process, not a medical diagnosis or a substitute for a standardised clinical evaluation.",
     footerBrand: "LEARNING CLINIC",
     footerSub: "Child & Adolescent Development Assessment",
-    footerPhone: "Appointment support: +91 92490 56889",
+    footerPhone: "Appointment support: +91 97453 33889",
     mobileCta: "🧠 Go to Free Assessment",
     alertWa: "Please enter a valid WhatsApp contact number.",
     alertAlt: "Please enter a valid additional contact number."
@@ -254,7 +254,7 @@ const translations = {
     faq4A: "ഇതൊരു വിദ്യാഭ്യാസപരമായ സ്ക്രീനിംഗും മാർഗ്ഗനിർദ്ദേശ പ്രക്രിയയും മാത്രമാണ്; വൈദ്യശാസ്ത്രപരമായ രോഗനിർണ്ണയമോ ക്ലിനിക്കൽ പരിശോധനയ്ക്ക് പകരമോ അല്ല.",
     footerBrand: "ലേണിംഗ് ക്ലിനിക്ക്",
     footerSub: "കുട്ടികളുടെയും കൗമാരക്കാരുടെയും പഠന-വികസന വിലയിരുത്തൽ",
-    footerPhone: "അപ്പോയിന്റ്മെന്റ് സഹായം: +91 92490 56889",
+    footerPhone: "അപ്പോയിന്റ്മെന്റ് സഹായം: +91 97453 33889",
     mobileCta: "🧠 സൗജന്യ വിലയിരുത്തലിലേക്ക് പോകൂ",
     alertWa: "ദയവായി സാധുവായ ഒരു വാട്സാപ്പ് നമ്പർ നൽകുക.",
     alertAlt: "ദയവായി സാധുവായ ഒരു അധിക കോൺടാക്റ്റ് നമ്പർ നൽകുക."
